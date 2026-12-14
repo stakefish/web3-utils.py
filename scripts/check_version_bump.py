@@ -12,8 +12,9 @@ import subprocess
 import sys
 
 # Only these decide what a consumer installs. A PR touching CI, tests or docs releases nothing, so
-# demanding a bump for it would train people to bump meaninglessly.
-PACKAGED_PATHS = ("web3_utils/", "setup.cfg", "pyproject.toml", "requirements.txt")
+# demanding a bump for it would train people to bump meaninglessly. requirements.txt is left out: its
+# pins only steer CI, consumers resolve the unpinned install_requires in setup.cfg.
+PACKAGED_PATHS = ("web3_utils/", "setup.cfg", "pyproject.toml")
 SKIP_LABEL = "skip-version-check"
 
 
